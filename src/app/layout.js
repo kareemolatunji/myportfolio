@@ -15,18 +15,19 @@ const geistMono = localFont({
 });
 
 export const metadata = {
-  title: "Nine Portfolio",
-  description: "My First Portfolio",
+  title: "Kareem — Web Developer & Designer",
+  description:
+    "Portfolio of Kareem, a web developer crafting fast, accessible, and thoughtfully designed digital experiences.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-300`}
       >
         <Header />
-        {children}
+        <main className="flex-grow">{children}</main>
         <Footer />
       </body>
     </html>

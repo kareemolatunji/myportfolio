@@ -1,86 +1,67 @@
-// components/Project.js
-import { FaShoppingCart, FaBlog, FaUserTie, FaComments, FaCode, FaDatabase, FaCloud, FaPaintBrush } from 'react-icons/fa';
+import Link from "next/link";
+import { FaFolderOpen, FaArrowRight } from "react-icons/fa";
 
-const projectsData = [
-  {
-    title: "E-Commerce Platform",
-    description: "A fully functional e-commerce application built with Next.js, Node.js, and MongoDB.",
-    technologies: "Next.js, Node.js, MongoDB, Tailwind CSS",
-    link: "#",
-    icon: <FaShoppingCart className="inline mr-2 text-xl" />,
-  },
-  {
-    title: "Blog Website",
-    description: "A personal blog website where users can create, edit, and delete posts.",
-    technologies: "React, Express.js, PostgreSQL",
-    link: "#",
-    icon: <FaBlog className="inline mr-2 text-xl" />,
-  },
-  {
-    title: "Portfolio Website",
-    description: "An interactive portfolio to showcase projects and skills.",
-    technologies: "Next.js, Tailwind CSS",
-    link: "#",
-    icon: <FaUserTie className="inline mr-2 text-xl" />,
-  },
-  {
-    title: "Real-time Chat App",
-    description: "A real-time chat application using WebSocket for instant messaging.",
-    technologies: "React, Node.js, Socket.io",
-    link: "#",
-    icon: <FaComments className="inline mr-2 text-xl" />,
-  },
-  {
-    title: "Code Snippet Manager",
-    description: "A tool for saving and organizing code snippets for quick access.",
-    technologies: "React, Node.js, MongoDB",
-    link: "#",
-    icon: <FaCode className="inline mr-2 text-xl" />,
-  },
-  {
-    title: "Database Management System",
-    description: "A web application for managing and visualizing database records.",
-    technologies: "React, PostgreSQL, Express.js",
-    link: "#",
-    icon: <FaDatabase className="inline mr-2 text-xl" />,
-  },
-  {
-    title: "Cloud Storage Solution",
-    description: "A secure platform for storing and sharing files in the cloud.",
-    technologies: "Node.js, AWS, React",
-    link: "#",
-    icon: <FaCloud className="inline mr-2 text-xl" />,
-  },
-  {
-    title: "Design Collaboration Tool",
-    description: "A web app for designers to collaborate and share their work.",
-    technologies: "React, Tailwind CSS, Firebase",
-    link: "#",
-    icon: <FaPaintBrush className="inline mr-2 text-xl" />,
-  },
-];
+const projectsData = [];
 
 export default function Project() {
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900">
-      <div className="max-w-6xl mx-auto p-8 flex-grow">
-        <h1 className="text-3xl font-bold mb-6 text-gray-800 dark:text-white">Projects</h1>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <div className="max-w-2xl mb-12">
+        <span className="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          Selected Work
+        </span>
+        <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          Projects
+        </h1>
+        <p className="mt-3 text-base text-zinc-600 dark:text-zinc-400">
+          A curated showcase of web applications and experiments I&apos;ve built.
+        </p>
+      </div>
+
+      {projectsData.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-white/60 dark:bg-zinc-900/40 bg-grid-pattern p-12 sm:p-16 text-center">
+          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 mb-5">
+            <FaFolderOpen className="w-6 h-6" />
+          </div>
+          <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+            Projects Coming Soon
+          </h2>
+          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 max-w-md mx-auto">
+            This space is cleared and ready for new projects. Check back soon
+            or reach out if you&apos;d like to collaborate.
+          </p>
+          <div className="mt-6">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors"
+            >
+              Get in Touch
+              <FaArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projectsData.map((project, index) => (
-            <div key={index} className="border rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 bg-white dark:bg-gray-800">
-              <h2 className="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
-                {project.icon}
+          {projectsData.map((project) => (
+            <article
+              key={project.title}
+              className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 p-6 hover:border-indigo-500/40 dark:hover:border-indigo-400/40 hover:shadow-md transition-all"
+            >
+              <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
                 {project.title}
               </h2>
-              <p className="mb-2 text-gray-600 dark:text-gray-400">{project.description}</p>
-              <p className="font-medium text-gray-600 dark:text-gray-400">{project.technologies}</p>
-              <a href={project.link} className="text-blue-500 hover:underline mt-4 inline-block">
-                View Project
-              </a>
-            </div>
+              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                {project.description}
+              </p>
+              {project.technologies && (
+                <p className="mt-3 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                  {project.technologies}
+                </p>
+              )}
+            </article>
           ))}
         </div>
-      </div>
+      )}
     </div>
   );
 }

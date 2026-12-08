@@ -1,131 +1,175 @@
-"use client"; // Add this line at the top
+"use client";
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { FaLaptop, FaSun, FaMoon, FaBars, FaTimes } from 'react-icons/fa';
+import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FaSun, FaMoon, FaLaptop, FaBars, FaTimes } from "react-icons/fa";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/skills", label: "Skills" },
+  { href: "/project", label: "Projects" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Header() {
-  const [darkMode, setDarkMode] = useState('system'); // Default to 'system' mode
+  const pathname = usePathname();
+  const [themeMode, setThemeMode] = useState("system");
   const [menuOpen, setMenuOpen] = useState(false);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const themeMenuRef = useRef(null);
 
-  const toggleMenu = () => {
-    setMenuOpen(prevState => !prevState);
-  };
+  const applyTheme = (mode) => {
+    setThemeMode(mode);
+    localStorage.setItem("theme", mode);
 
-  const toggleThemeMenu = () => {
-    setThemeMenuOpen(prevState => !prevState);
-  };
-
-  const setTheme = (mode) => {
-    setDarkMode(mode);
-    document.documentElement.classList.toggle('dark', mode === 'dark');
-    localStorage.setItem('theme', mode);
-
-    if (mode === 'system') {
-      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.classList.toggle('dark', systemPrefersDark);
+    if (mode === "system") {
+      const systemPrefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+      document.documentElement.classList.toggle("dark", systemPrefersDark);
+    } else {
+      document.documentElement.classList.toggle("dark", mode === "dark");
     }
-
-    setThemeMenuOpen(false); // Close theme menu after selection
+    setThemeMenuOpen(false);
   };
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 'system';
-    setTheme(savedTheme);
+    const savedTheme = localStorage.getItem("theme") || "system";
+    applyTheme(savedTheme);
+
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleSystemChange = (e) => {
+      if (localStorage.getItem("theme") === "system") {
+        document.documentElement.classList.toggle("dark", e.matches);
+      }
+    };
+    mediaQuery.addEventListener("change", handleSystemChange);
+    return () => mediaQuery.removeEventListener("change", handleSystemChange);
   }, []);
 
-  // Close menu after selecting an option in mobile view
-  const handleMenuOptionClick = (url) => {
-    setMenuOpen(false);
-    window.location.href = url;
-  };
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (themeMenuRef.current && !themeMenuRef.current.contains(e.target)) {
+        setThemeMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const ThemeIcon =
+    themeMode === "light" ? FaSun : themeMode === "dark" ? FaMoon : FaLaptop;
 
   return (
-    <div className={`sticky top-0 z-50 ${menuOpen ? 'bg-opacity-90' : ''}`}>
-      <div className="flex justify-between items-center p-4 bg-gray-800 dark:bg-gray-900">
-        <div className="flex items-center">
-          <FaLaptop className="text-blue-600 text-2xl mr-2" />
-          <Link href="/" className="text-blue-500 text-xl font-bold tracking-wide uppercase hover:text-blue-700 transition-all duration-300 cursor-pointer">
-            X
-          </Link>
-        </div>
-
-        <button
-          onClick={toggleMenu}
-          className="text-gray-200 w-8 h-8 flex items-center justify-center md:hidden"
-          aria-label="Toggle menu"
+    <header className="sticky top-0 z-50 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <Link
+          href="/"
+          className="group flex items-center gap-2 text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
         >
-          {menuOpen ? <FaTimes className="text-xl" /> : <FaBars className="text-xl" />}
-        </button>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white font-mono text-sm shadow-sm group-hover:bg-indigo-500 transition-colors">
+            K
+          </span>
+          <span>
+            Kareem<span className="text-indigo-600 dark:text-indigo-400">.</span>
+          </span>
+        </Link>
 
-        <div className="hidden md:flex md:space-x-6 items-center">
-          <Link href="/" className="text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">Home</Link>
-          <Link href="/about" className="text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">About</Link>
-          <Link href="/contact" className="text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">Contact</Link>
-          <Link href="/project" className="text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">Projects</Link>
-          <Link href="/skills" className="text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">Skills</Link>
+        <nav className="hidden md:flex items-center gap-1">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? "bg-zinc-100 dark:bg-zinc-800/80 text-indigo-600 dark:text-indigo-400"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/60 dark:hover:bg-zinc-800/40"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
 
-          <div className="relative">
-            <button onClick={toggleThemeMenu} aria-label="Toggle Theme Menu" className="text-gray-200 text-xl flex items-center space-x-2">
-              {darkMode === 'light' ? <FaSun /> : darkMode === 'dark' ? <FaMoon /> : <FaLaptop />}
+          <div className="relative ml-3 pl-3 border-l border-zinc-200 dark:border-zinc-800" ref={themeMenuRef}>
+            <button
+              onClick={() => setThemeMenuOpen((prev) => !prev)}
+              aria-label="Toggle Theme Menu"
+              className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            >
+              <ThemeIcon className="w-4 h-4" />
             </button>
+
             {themeMenuOpen && (
-              <div className="absolute right-0 mt-2 w-36 bg-gray-800 dark:bg-gray-900 rounded shadow-lg">
-                <button onClick={() => setTheme('light')} className="flex items-center w-full p-2 text-gray-200 hover:bg-gray-700">
-                  <FaSun className="mr-2" /> Light 
-                </button>
-                <button onClick={() => setTheme('dark')} className="flex items-center w-full p-2 text-gray-200 hover:bg-gray-700">
-                  <FaMoon className="mr-2" /> Dark 
-                </button>
-                <button onClick={() => setTheme('system')} className="flex items-center w-full p-2 text-gray-200 hover:bg-gray-700">
-                  <FaLaptop className="mr-2" /> System 
-                </button>
+              <div className="absolute right-0 mt-2 w-36 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg py-1 z-50">
+                {[
+                  { mode: "light", label: "Light", Icon: FaSun },
+                  { mode: "dark", label: "Dark", Icon: FaMoon },
+                  { mode: "system", label: "System", Icon: FaLaptop },
+                ].map(({ mode, label, Icon }) => (
+                  <button
+                    key={mode}
+                    onClick={() => applyTheme(mode)}
+                    className={`flex items-center gap-2.5 w-full px-3 py-2 text-sm transition-colors ${
+                      themeMode === mode
+                        ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/40 font-medium"
+                        : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {label}
+                  </button>
+                ))}
               </div>
             )}
           </div>
+        </nav>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            onClick={() =>
+              applyTheme(themeMode === "dark" ? "light" : "dark")
+            }
+            aria-label="Toggle theme"
+            className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          >
+            <ThemeIcon className="w-4 h-4" />
+          </button>
+          <button
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="p-2 rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <FaTimes className="w-5 h-5" /> : <FaBars className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex flex-col items-end p-6 md:hidden">
-          <div className="relative bg-gray-800 dark:bg-gray-900 p-4 w-full max-w-xs space-y-4 rounded shadow-lg">
-            <button
-              onClick={toggleMenu}
-              className="absolute top-1 right-1 text-gray-200 hover:text-gray-400"
-              aria-label="Close menu"
-            >
-              <FaTimes />
-            </button>
-
-            <Link href="/" onClick={() => handleMenuOptionClick('/')} className="block text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">Home</Link>
-            <Link href="/about" onClick={() => handleMenuOptionClick('/about')} className="block text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">About</Link>
-            <Link href="/contact" onClick={() => handleMenuOptionClick('/contact')} className="block text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">Contact</Link>
-            <Link href="/project" onClick={() => handleMenuOptionClick('/project')} className="block text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">Projects</Link>
-            <Link href="/skills" onClick={() => handleMenuOptionClick('/skills')} className="block text-gray-200 font-semibold hover:border-b-2 hover:border-gray-400 transition duration-200">Skills</Link>
-
-            <div className="relative">
-              <button onClick={toggleThemeMenu} aria-label="Toggle Theme Menu" className="text-gray-200 text-xl flex items-center space-x-2">
-                {darkMode === 'light' ? <FaSun /> : darkMode === 'dark' ? <FaMoon /> : <FaLaptop />}
-                <span className="text-sm">{darkMode.charAt(0).toUpperCase() + darkMode.slice(1)} </span>
-              </button>
-              {themeMenuOpen && (
-                <div className="mt-2 w-full bg-gray-800 dark:bg-gray-900 rounded shadow-lg">
-                  <button onClick={() => setTheme('light')} className="flex items-center w-full p-2 text-gray-200 hover:bg-gray-700">
-                    <FaSun className="mr-2" /> Light 
-                  </button>
-                  <button onClick={() => setTheme('dark')} className="flex items-center w-full p-2 text-gray-200 hover:bg-gray-700">
-                    <FaMoon className="mr-2" /> Dark 
-                  </button>
-                  <button onClick={() => setTheme('system')} className="flex items-center w-full p-2 text-gray-200 hover:bg-gray-700">
-                    <FaLaptop className="mr-2" /> System 
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
+        <div className="md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-4 space-y-1">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? "bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400"
+                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
       )}
-    </div>
+    </header>
   );
 }

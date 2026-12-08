@@ -1,169 +1,212 @@
+import Link from "next/link";
+import { FaArrowRight, FaDownload, FaCode, FaLayerGroup, FaBolt } from "react-icons/fa";
+
+const focusAreas = [
+  {
+    icon: FaCode,
+    title: "Full-Stack Engineering",
+    description:
+      "Building reliable, maintainable web applications with React, Next.js, Node.js, and modern databases.",
+  },
+  {
+    icon: FaLayerGroup,
+    title: "UI & Design Systems",
+    description:
+      "Crafting clean, responsive interfaces with thoughtful typography, spacing, and accessible components.",
+  },
+  {
+    icon: FaBolt,
+    title: "Performance & Craft",
+    description:
+      "Optimizing load times, interactions, and code quality so every experience feels effortless.",
+  },
+];
+
+const posts = [
+  {
+    title: "Making a design system from scratch",
+    date: "Feb 2024",
+    category: "Design Systems",
+    summary:
+      "Creating cohesive, accessible, and scalable UI foundations that keep products consistent across devices.",
+  },
+  {
+    title: "Understanding CSS Grid & Modern Layouts",
+    date: "Mar 2024",
+    category: "CSS & Layout",
+    summary:
+      "Structuring flexible, responsive layouts with CSS Grid and utility-first patterns without fighting the cascade.",
+  },
+  {
+    title: "Optimizing Web Performance",
+    date: "Jun 2024",
+    category: "Performance",
+    summary:
+      "Practical techniques for faster loads: code-splitting, smart caching, and lean client bundles.",
+  },
+  {
+    title: "Building REST APIs with Node.js",
+    date: "Sep 2024",
+    category: "Backend",
+    summary:
+      "Designing clean, predictable endpoints and data flows between frontend and backend services.",
+  },
+];
+
 export default function Home() {
-  const posts = [
-    {
-      title: "Making a design system from scratch",
-      date: "12 Feb 2020",
-      category: "Design, Pattern",
-      summary: "Learn how to create a cohesive design system effectively, considering user needs, accessibility, and scalability while ensuring a seamless and intuitive experience across different platforms and devices.",
-      icon: "📐",
-    },
-    {
-      title: "Creating pixel perfect icons in Figma",
-      date: "12 Feb 2020",
-      category: "Figma, Icon Design",
-      summary: "Design precise and scalable icons using Figma tools efficiently, focusing on maintaining consistency, applying best practices, and ensuring visual clarity to enhance user interface experiences.",
-      icon: "🎨",
-    },
-    {
-      title: "Understanding CSS Grid",
-      date: "20 Mar 2020",
-      category: "CSS, Layout",
-      summary: "Master CSS Grid to create complex, responsive web layouts that are flexible and visually appealing, making it easier to structure your HTML elements.",
-      icon: "🔲",
-    },
-    {
-      title: "JavaScript ES6 Features",
-      date: "25 Apr 2020",
-      category: "JavaScript, ES6",
-      summary: "Dive into ES6 syntax and features such as arrow functions, promises, and destructuring to write cleaner and more efficient JavaScript code.",
-      icon: "💻",
-    },
-    {
-      title: "Accessibility in Web Development",
-      date: "15 May 2020",
-      category: "Accessibility",
-      summary: "Learn best practices for creating accessible web applications that provide a better experience for users with disabilities.",
-      icon: "♿",
-    },
-    {
-      title: "Optimizing Web Performance",
-      date: "10 Jun 2020",
-      category: "Performance",
-      summary: "Understand techniques to optimize web performance, including lazy loading, caching, and code-splitting to improve load times.",
-      icon: "🚀",
-    },
-    {
-      title: "React Hooks: An Introduction",
-      date: "18 Jul 2020",
-      category: "React, Hooks",
-      summary: "Get started with React Hooks, an essential tool for managing state and side effects in functional components.",
-      icon: "⚛️",
-    },
-    {
-      title: "TypeScript for JavaScript Developers",
-      date: "22 Aug 2020",
-      category: "TypeScript",
-      summary: "Explore TypeScript and learn how to add type safety to your JavaScript code, making it more reliable and easier to maintain.",
-      icon: "📘",
-    },
-    {
-      title: "Building a REST API with Node.js",
-      date: "30 Sep 2020",
-      category: "Node.js, API",
-      summary: "Learn how to build a RESTful API using Node.js and Express, allowing seamless communication between the frontend and backend.",
-      icon: "🌐",
-    },
-    {
-      title: "Intro to Git and GitHub",
-      date: "10 Oct 2020",
-      category: "Version Control",
-      summary: "Master the basics of Git and GitHub, essential tools for version control and collaborative development.",
-      icon: "🐙",
-    },
-  ];
-
-  const works = [
-    {
-      title: "Designing Dashboards",
-      category: "Dashboard",
-      year: "2024",
-      summary: "Creating intuitive and interactive dashboards for data visualization, enabling users to gain insights easily through well-organized metrics, user-friendly layouts, and engaging visual elements that enhance decision-making.",
-      image: "dashboard.png",
-    },
-    {
-      title: "Vibrant Portraits of 2020",
-      category: "Illustration",
-      year: "2014",
-      summary: "Capturing emotions through colorful and lively digital portraits, utilizing a variety of styles and techniques that reflect individuality while connecting with the audience on an emotional level.",
-      image: "apt.png",
-    },
-    {
-      title: "36 Days of Malayalam type",
-      category: "Typography",
-      year: "2018",
-      summary: "Exploring Malayalam typography through daily creative challenges, highlighting the beauty of the script while pushing boundaries in design and encouraging artistic expression within a structured format.",
-      image: "a36.png",
-    },
-  ];
-
   return (
-    <div className="min-h-screen p-8 bg-white dark:bg-gray-900">
-      {/* Profile Section */}
-      <section className="flex items-center justify-between bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md border border-gray-300 dark:border-gray-700">
-        <div className="max-w-lg">
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-            Hi, I am Kareem, A Web Developer
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-4">
-            I craft seamless digital experiences that not only look stunning but also drive results. With a passion for coding and a keen eye for design, I bring ideas to life through innovative web solutions. Let’s build something amazing together!
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-20">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/70 bg-grid-pattern p-8 sm:p-12 shadow-sm">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl dark:bg-indigo-500/20" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-sky-500/10 blur-3xl dark:bg-sky-500/15" />
+
+        <div className="relative flex flex-col-reverse md:flex-row items-center justify-between gap-10">
+          <div className="max-w-xl text-center md:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 mb-6">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              Available for new projects
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.1]">
+              Hi, I&apos;m Kareem.
+              <span className="block text-indigo-600 dark:text-indigo-400 mt-1">
+                Web Developer &amp; Builder.
+              </span>
+            </h1>
+
+            <p className="mt-5 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              I craft seamless digital experiences that look sharp and perform
+              fast. With a focus on clean code and thoughtful design, I turn
+              ideas into modern web applications.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <Link
+                href="/project"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium shadow-sm transition-colors"
+              >
+                View Projects
+                <FaArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <a
+                href="/Resume.pdf"
+                download="Resume.pdf"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-sm font-medium transition-colors"
+              >
+                <FaDownload className="w-3.5 h-3.5" />
+                Download Resume
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex items-center px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              >
+                Get in touch →
+              </Link>
+            </div>
+          </div>
+
+          <div className="shrink-0">
+            <div className="relative p-1.5 rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-sky-400 shadow-lg">
+              <img
+                src="/bless.jpg"
+                alt="Kareem"
+                className="h-40 w-40 sm:h-48 sm:w-48 rounded-full object-cover border-4 border-white dark:border-zinc-900"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What I Do */}
+      <section>
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            What I Focus On
+          </h2>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Combining engineering rigor with clean visual craft.
           </p>
-          <a
-            href="/Resume.pdf" // Path to your resume file in the public folder
-            download="Resume.pdf"
-            className="mt-6 bg-blue-500 text-white px-4 py-2 rounded transition-colors hover:bg-blue-600 inline-block"
-          >
-            Download Resume
-          </a>
         </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {focusAreas.map((area) => {
+            const Icon = area.icon;
+            return (
+              <div
+                key={area.title}
+                className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 p-6 hover:border-indigo-500/40 dark:hover:border-indigo-400/40 transition-colors"
+              >
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 mb-4">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
+                  {area.title}
+                </h3>
+                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  {area.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Projects Teaser */}
+      <section className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-100/50 dark:bg-zinc-900/30 p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
-          <img
-            className="rounded-full h-32 w-32 object-cover"
-            src="bless.jpg"
-            alt="Profile"
-          />
+          <span className="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            Featured Work
+          </span>
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            New Projects Dropping Soon
+          </h2>
+          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 max-w-xl">
+            I&apos;m curating my latest builds and case studies. Check the
+            projects page for updates.
+          </p>
         </div>
+        <Link
+          href="/project"
+          className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-medium hover:opacity-90 transition-opacity"
+        >
+          Go to Projects
+          <FaArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </section>
 
-      {/* Recent Posts Section */}
-      <section className="mt-8">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-white">Recent Posts</h2>
-          <a href="/all-posts" className="text-blue-500 hover:underline">View All</a>
+      {/* Recent Notes */}
+      <section>
+        <div className="flex items-end justify-between mb-8">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Notes &amp; Insights
+            </h2>
+            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+              Thoughts on frontend architecture, design systems, and the web.
+            </p>
+          </div>
         </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {posts.slice(0, 4).map((post, index) => ( // Show only first 4 posts
-            <div 
-              key={index} 
-              className="flex items-center bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md border border-gray-300 dark:border-gray-700 transition duration-300 ease-in-out hover:border-black dark:hover:border-white"
+          {posts.map((post) => (
+            <article
+              key={post.title}
+              className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 p-6 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
             >
-              <span className="text-8xl mr-4">{post.icon}</span>
-              <div>
-                <h3 className="text-xl font-semibold text-gray-800 dark:text-white">{post.title}</h3>
-                <p className="text-gray-400">{post.date}</p>
-                <p className="text-gray-600 dark:text-gray-400">{post.category}</p>
-                <p className="text-gray-500 dark:text-gray-300 mt-2">{post.summary}</p>
+              <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 mb-3">
+                <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 font-medium text-zinc-700 dark:text-zinc-300">
+                  {post.category}
+                </span>
+                <time className="font-mono">{post.date}</time>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Featured Works Section */}
-      <section className="mt-8">
-        <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">Featured Works</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {works.map((work, index) => (
-            <div 
-              key={index} 
-              className="flex bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md border border-gray-300 dark:border-gray-700 transition duration-300 ease-in-out hover:border-black dark:hover:border-white"
-            >
-              <div>
-                <h3 className="text-xl font-semibold mb-2 text-gray-800 dark:text-white">{work.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400">{work.category}</p>
-                <p className="text-gray-400">{work.year}</p>
-                <p className="text-gray-500 dark:text-gray-300 mt-2">{work.summary}</p>
-              </div>
-            </div>
+              <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                {post.title}
+              </h3>
+              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                {post.summary}
+              </p>
+            </article>
           ))}
         </div>
       </section>

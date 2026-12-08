@@ -1,87 +1,121 @@
-// pages/skills.js
+import {
+  FaHtml5,
+  FaCss3Alt,
+  FaJs,
+  FaReact,
+  FaNodeJs,
+  FaGitAlt,
+} from "react-icons/fa";
+import { SiNextdotjs, SiMongodb, SiTailwindcss } from "react-icons/si";
 
-import React from 'react';
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDatabase, FaGitAlt } from 'react-icons/fa';
-import { SiNextdotjs, SiMongodb, SiTailwindcss, SiTypescript } from 'react-icons/si';
-import { DiJqueryLogo } from 'react-icons/di';
+const skills = [
+  {
+    icon: FaHtml5,
+    color: "text-orange-500",
+    title: "HTML5",
+    category: "Frontend",
+    summary: "Semantic, accessible markup and structured document architecture.",
+  },
+  {
+    icon: FaCss3Alt,
+    color: "text-blue-500",
+    title: "CSS3",
+    category: "Frontend",
+    summary: "Modern layouts with Flexbox, Grid, animations, and responsive design.",
+  },
+  {
+    icon: FaJs,
+    color: "text-yellow-500",
+    title: "JavaScript",
+    category: "Language",
+    summary: "ES6+ features, async workflows, and interactive client-side logic.",
+  },
+  {
+    icon: FaReact,
+    color: "text-sky-500",
+    title: "React.js",
+    category: "Frontend",
+    summary: "Component-driven UIs, hooks, state management, and reusable patterns.",
+  },
+  {
+    icon: SiNextdotjs,
+    color: "text-zinc-900 dark:text-zinc-100",
+    title: "Next.js",
+    category: "Framework",
+    summary: "App Router, server/client rendering, API routes, and fast production builds.",
+  },
+  {
+    icon: SiTailwindcss,
+    color: "text-teal-500",
+    title: "Tailwind CSS",
+    category: "Styling",
+    summary: "Utility-first styling for rapid, consistent, and responsive interfaces.",
+  },
+  {
+    icon: FaNodeJs,
+    color: "text-green-600 dark:text-green-500",
+    title: "Node.js",
+    category: "Backend",
+    summary: "Scalable server-side APIs, middleware, and backend integrations.",
+  },
+  {
+    icon: SiMongodb,
+    color: "text-emerald-600 dark:text-emerald-500",
+    title: "MongoDB",
+    category: "Database",
+    summary: "Flexible NoSQL data modeling and querying for modern web apps.",
+  },
+  {
+    icon: FaGitAlt,
+    color: "text-red-500",
+    title: "Git",
+    category: "Tooling",
+    summary: "Version control, branching workflows, and collaborative development.",
+  },
+];
 
-const Skills = () => {
+export default function Skills() {
   return (
-    <div className="max-w-10xl mx-auto px-4 py-10 bg-white dark:bg-gray-900">
-      <h1 className="text-3xl font-bold text-center mb-8 text-gray-900 dark:text-white">My Skills</h1>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {[
-          {
-            icon: <FaHtml5 className="h-16 w-16 text-orange-600 mb-4" />,
-            title: "HTML5",
-            summary: "Building responsive and semantic web structures.",
-          },
-          {
-            icon: <FaCss3Alt className="h-16 w-16 text-blue-600 mb-4" />,
-            title: "CSS3",
-            summary: "Styling and enhancing the visual appeal of web applications.",
-          },
-          {
-            icon: <FaJs className="h-16 w-16 text-yellow-500 mb-4" />,
-            title: "JavaScript",
-            summary: "Creating interactive and dynamic web experiences.",
-          },
-          {
-            icon: <FaReact className="h-16 w-16 text-blue-500 mb-4" />,
-            title: "React.js",
-            summary: "Building user interfaces with reusable components.",
-          },
-          {
-            icon: <FaNodeJs className="h-16 w-16 text-green-600 mb-4" />,
-            title: "Node.js",
-            summary: "Server-side development with scalable applications.",
-          },
-          {
-            icon: <SiNextdotjs className="h-16 w-16 text-gray-800 mb-4" />,
-            title: "Next.js",
-            summary: "Building server-rendered React applications with ease.",
-          },
-          {
-            icon: <SiMongodb className="h-16 w-16 text-green-600 mb-4" />,
-            title: "MongoDB",
-            summary: "NoSQL database for modern web applications.",
-          },
-          // {
-          //   icon: <FaDatabase className="h-16 w-16 text-blue-600 mb-4" />,
-          //   title: "SQL",
-          //   summary: "Managing relational databases and data queries.",
-          // },
-          {
-            icon: <FaGitAlt className="h-16 w-16 text-red-600 mb-4" />,
-            title: "Git",
-            summary: "Version control for collaborative development.",
-          },
-          {
-            icon: <SiTailwindcss className="h-16 w-16 text-teal-600 mb-4" />,
-            title: "Tailwind CSS",
-            summary: "Utility-first CSS framework for rapid UI development.",
-          },
-          // {
-          //   icon: <SiTypescript className="h-16 w-16 text-blue-600 mb-4" />,
-          //   title: "TypeScript",
-          //   summary: "Superset of JavaScript that adds static types.",
-          // },
-          // {
-          //   icon: <DiJqueryLogo className="h-16 w-16 text-blue-500 mb-4" />,
-          //   title: "jQuery",
-          //   summary: "Simplifying HTML document traversing and event handling.",
-          // },
-        ].map((skill, index) => (
-          <div key={index} className="flex flex-col items-center bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md border border-gray-300 dark:border-gray-700">
-            {skill.icon}
-            <h2 className="text-xl font-semibold text-gray-800 dark:text-white">{skill.title}</h2>
-            <p className="text-center text-gray-700 dark:text-gray-300">{skill.summary}</p>
-          </div>
-        ))}
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <div className="max-w-2xl mb-12">
+        <span className="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          Tech Stack
+        </span>
+        <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          Skills &amp; Technologies
+        </h1>
+        <p className="mt-3 text-base text-zinc-600 dark:text-zinc-400">
+          The core tools and frameworks I use to design, build, and ship web
+          applications.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {skills.map((skill) => {
+          const Icon = skill.icon;
+          return (
+            <div
+              key={skill.title}
+              className="group rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 p-6 hover:border-indigo-500/40 dark:hover:border-indigo-400/40 hover:shadow-md transition-all"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div className="p-3 rounded-xl bg-zinc-100/80 dark:bg-zinc-800/80 group-hover:scale-105 transition-transform">
+                  <Icon className={`w-7 h-7 ${skill.color}`} />
+                </div>
+                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
+                  {skill.category}
+                </span>
+              </div>
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                {skill.title}
+              </h2>
+              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                {skill.summary}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
-};
-
-export default Skills;
+}
